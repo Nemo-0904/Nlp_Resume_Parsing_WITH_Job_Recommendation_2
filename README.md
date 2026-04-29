@@ -21,18 +21,6 @@ PDF Resume → Extract Text → Find Skills → Match with Jobs → Recommendati
 - ✅ **JSON Export**: Download extracted data as JSON
 - ✅ **Sample Data**: 15 job postings included for testing
 
----
-
-## 👥 Team Assignments & Files
-
-| Team       | File                           | Responsibility                                |
-| ---------- | ------------------------------ | --------------------------------------------- |
-| **Team 1** | `src/resume_parser.py`         | Parse PDF, extract text, clean data           |
-| **Team 2** | `src/info_extractor.py`        | Extract name, email, phone, skills            |
-| **Team 3** | `src/recommendation_engine.py` | Job matching using TF-IDF & cosine similarity |
-| **Team 4** | `src/app.py`                   | Streamlit web interface                       |
-
----
 
 ## 📁 Project Structure
 
@@ -119,17 +107,6 @@ Then open: `http://localhost:8501`
 | **scikit-learn** | TF-IDF & cosine similarity |
 | **Streamlit**    | Web interface              |
 | **NLTK**         | Text processing (optional) |
-
----
-
-## ✅ Component Status
-
-- ✅ Team 1 (Resume Parser) - Tested & Working
-- ✅ Team 2 (Info Extractor) - Tested & Working
-- ✅ Team 3 (Recommendation Engine) - Tested & Working
-- ✅ Team 4 (Streamlit App) - Tested & Working
-
----
 
 ## 🎓 What You'll Learn
 
