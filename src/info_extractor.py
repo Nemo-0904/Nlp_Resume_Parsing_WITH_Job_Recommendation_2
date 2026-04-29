@@ -174,11 +174,7 @@ def extract_skills(text, skill_keywords):
     return sorted(found)
 
 
-# =============================================================================
-# EXPERIENCE PARSER (IMPROVED)
-# =============================================================================
-
-def parse_experience_items(lines):
+def parse_experience_items(lines, skill_keywords=None):
     items = []
     current = None
 
@@ -187,80 +183,103 @@ def parse_experience_items(lines):
         if not line:
             continue
 
-        # Check if it's a bullet using regex for common symbols
-        is_bullet = bool(re.match(r'^\s*[•\-\*➢▪–—]', line))
-        
-        # Check if it's a date-carrying line (header signal)
-        has_date = re.search(r'\b(19|20)\d{2}\b|Present|Current', line, re.I)
-        # Check if it's a known company/role signal
-        is_org = re.search(r'\b(Pvt|Ltd|Inc|Corp|University|Institute|Company|Labs|Firm|Agency)\b', line, re.I)
+        is_bullet = bool(re.match(r'^[•\-\*➢▪–—]', line))
 
-        if is_bullet:
+        # Detect company/date header
+        is_new_header = (
+            not is_bullet and (
+                re.search(r'\b(19|20)\d{2}\b', line) or
+                re.search(r'\b(Pvt|Ltd|Inc|Corp|Solutions|Technologies|Labs|Company)\b', line, re.I)
+            )
+        )
+
+        if is_new_header:
             if current:
-                # Remove the bullet character and leading space
-                desc = re.sub(r'^\s*[•\-\*➢▪–—]\s*', '', line)
-                current["description"].append(desc)
-            continue
-
-        # If it's NOT a bullet
-        # Should we start a NEW item or append to the current header?
-        if has_date or is_org or current is None:
-            # If it's a new header line
-            if current and (has_date or is_org):
-                # Only start new if the current one already has a title/description
-                # or if this line is clearly a new company
                 items.append(current)
-                current = {"role": line, "company": "", "duration": "", "description": []}
-            elif current:
-                # Append to current header (e.g. Role was line 1, Company is line 2)
-                current["role"] += " " + line
-            else:
-                current = {"role": line, "company": "", "duration": "", "description": []}
+
+            current = {
+                "role": "",
+                "company": "",
+                "duration": "",
+                "location": "",
+                "description": [],
+                "technologies": []
+            }
+
+            # Duration
+            date_match = re.search(
+                r'((Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s*\d{4}\s*[-–]\s*(Present|Current|(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s*\d{4}))',
+                line,
+                re.I
+            )
+
+            if date_match:
+                current["duration"] = date_match.group(0)
+                line = line.replace(current["duration"], "").strip()
+
+            current["company"] = line
+            
+            # Extract technologies from company line
+            if skill_keywords:
+                techs = extract_skills(line, skill_keywords)
+                current["technologies"].extend(techs)
+
+        elif is_bullet:
+            if current:
+                desc = re.sub(r'^[•\-\*➢▪–—]\s*', '', line)
+                current["description"].append(desc)
+                
+                # Extract technologies from description
+                if skill_keywords:
+                    techs = extract_skills(desc, skill_keywords)
+                    current["technologies"].extend(techs)
+
         else:
-            # Not a bullet, no date, no org... 
-            # Check if it's a continuation of a bullet or a sub-header
-            if current and current["description"]:
-                # If the previous line was a bullet, this might be a continuation
-                # Especially if it starts with lowercase or common non-start words
-                if line[0].islower() or line.startswith(('and', 'with', 'using', 'in', 'on')):
-                    current["description"][-1] += " " + line
+            if current:
+                # If role missing → assign role
+                if not current["role"]:
+                    current["role"] = line
+                    
+                    # Extract technologies from role
+                    if skill_keywords:
+                        techs = extract_skills(line, skill_keywords)
+                        current["technologies"].extend(techs)
+
+                # If location missing and line short
+                elif len(line.split()) <= 4:
+                    current["location"] = line
+
                 else:
+                    # Long lines become description
                     current["description"].append(line)
-            elif current:
-                # Still in the header part
-                current["role"] += " " + line
+                    
+                    # Extract technologies from description lines
+                    if skill_keywords:
+                        techs = extract_skills(line, skill_keywords)
+                        current["technologies"].extend(techs)
 
     if current:
         items.append(current)
 
-    # Post-process items to separate role/company/duration from the accumulated header string
+    # Remove duplicate technologies and sort
     for item in items:
-        header = item["role"]
-        # Try to extract date
-        date_match = re.search(r'\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s\d,]*\d{4}.*?(?:Present|Current|\d{4})|(?:\d{2}/)?\d{4}.*?(?:Present|Current|\d{4})', header, re.I)
-        if date_match:
-            item["duration"] = date_match.group().strip()
-            header = header.replace(item["duration"], "")
-        
-        # Try to extract company (look for separators or "at")
-        parts = re.split(r'[|@]|(?:\s+at\s+)', header, flags=re.I)
-        if len(parts) >= 2:
-            item["role"] = parts[0].strip()
-            item["company"] = parts[1].strip()
-        else:
-            # If no clear separator, check if first line was company (has Pvt/Ltd)
-            # and second was role, or vice versa.
-            # For now, just keep it as role if no separator found
-            item["role"] = header.strip()
-            
-    return items if items else [{"role": "Not Found", "description": []}]
+        item["technologies"] = sorted(list(set(item["technologies"])))
+
+    return items if items else [{
+        "role": "Not Found",
+        "company": "",
+        "duration": "",
+        "location": "",
+        "description": [],
+        "technologies": []
+    }]
 
 
 # =============================================================================
 # PROJECT PARSER (IMPROVED)
 # =============================================================================
 
-def parse_project_items(lines):
+def parse_project_items(lines, skill_keywords=None):
     items = []
     current = None
 
@@ -269,9 +288,19 @@ def parse_project_items(lines):
         if not line:
             continue
 
-        is_bullet = line.startswith(("*", "-", "•"))
+        is_bullet = bool(re.match(r'^[•\-\*➢▪–—]', line))
 
-        if not is_bullet:
+        # Detect likely new project header
+        is_new_project = (
+            not is_bullet and (
+                re.search(r'\b(19|20)\d{2}\b', line) or
+                "|" in line or
+                "&" in line or
+                current is None
+            )
+        )
+
+        if is_new_project:
             if current:
                 items.append(current)
 
@@ -281,22 +310,36 @@ def parse_project_items(lines):
                 "description": []
             }
 
-        else:
+            # Extract technologies from title/header
+            if skill_keywords:
+                current["technologies"].extend(
+                    extract_skills(line, skill_keywords)
+                )
+
+        elif is_bullet:
             if current:
-                desc = re.sub(r'^[*\-•]\s*', '', line)
+                desc = re.sub(r'^[•\-\*➢▪–—]\s*', '', line)
                 current["description"].append(desc)
 
-                techs = re.findall(
-                    r'\b(python|sql|machine learning|react|node|tensorflow|pandas|numpy)\b',
-                    desc.lower()
-                )
-                current["technologies"].extend(techs)
+                if skill_keywords:
+                    techs = extract_skills(desc, skill_keywords)
+                    current["technologies"].extend(techs)
+
+        else:
+            # Continuation of title/header
+            if current:
+                current["project_name"] += " " + line
+
+                if skill_keywords:
+                    techs = extract_skills(line, skill_keywords)
+                    current["technologies"].extend(techs)
 
     if current:
         items.append(current)
 
+    # Remove duplicates
     for item in items:
-        item["technologies"] = list(set(item["technologies"]))
+        item["technologies"] = sorted(list(set(item["technologies"])))
 
     return items if items else [{"project_name": "Not Found"}]
 
@@ -333,8 +376,8 @@ def extract_information(text, skill_keywords=None):
         "phone": extract_phone(text),
         "skills": extract_skills(text, skill_keywords),
         "education": parse_education(edu),
-        "experience": parse_experience_items(exp),
-        "projects": parse_project_items(proj),
+        "experience": parse_experience_items(exp, skill_keywords),
+        "projects": parse_project_items(proj, skill_keywords),
     }
 
 

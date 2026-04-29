@@ -7,6 +7,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 from pathlib import Path
 from datetime import datetime
+import re
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. PATH & IMPORTS SETUP
@@ -228,8 +229,7 @@ st.markdown("""
 <div class="hero-section">
     <h1 class="hero-title">Resume Insight Engine</h1>
     <p style="color:#94a3b8; font-size:1.2rem; margin-top:15px; max-width:700px;">
-        Harnessing Neural Networks and TF-IDF to bridge the gap between 
-        top-tier talent and their ideal career paths.
+        Harnessing the gap between top-tier talent and their ideal career paths.
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -341,7 +341,7 @@ with tab2:
 
         st.divider()
 
-        # Detailed Breakdown
+        # Section 1: Skills & Visualization
         col_left, col_right = st.columns(2)
         
         with col_left:
@@ -350,55 +350,6 @@ with tab2:
             if skills:
                 html_skills = "".join([f'<span class="skill-pill">{s}</span>' for s in skills])
                 st.markdown(f'<div style="margin-top:15px;">{html_skills}</div>', unsafe_allow_html=True)
-            
-            st.markdown("### 🎓 Academic History")
-            for edu in info.get('education', []):
-                if isinstance(edu, dict) and edu.get('degree_info') != 'Not Found':
-                    st.markdown(f"""
-<div class="glass-card" style="padding:15px; margin-bottom:10px; border-left:4px solid #43e97b;">
-<div style="color:white; font-weight:700; font-size:1.1rem;">{edu['degree_info']}</div>
-</div>""", unsafe_allow_html=True)
-                elif isinstance(edu, str) and edu != 'Not Found':
-                    st.markdown(f'<div class="glass-card" style="padding:15px; margin-bottom:10px; border-left:4px solid #43e97b; color:#94a3b8;">{edu}</div>', unsafe_allow_html=True)
-
-            st.markdown("### 💼 Experience & Internships")
-            for exp in info.get('experience', []):
-                if isinstance(exp, dict) and exp.get('role') != 'Not Found':
-                    desc_html = ""
-                    if exp.get('description'):
-                        bullets = "".join([f"• {d}<br>" for d in exp['description']])
-                        desc_html = f'<div style="color:#94a3b8; font-size:0.9rem; margin-top:5px;">{bullets}</div>'
-                    
-                    company_info = f" | {exp['company']}" if exp.get('company') else ""
-                    duration_info = f" ({exp['duration']})" if exp.get('duration') else ""
-
-                    st.markdown(f"""
-<div class="glass-card" style="padding:15px; margin-bottom:10px; border-left:4px solid #f43f5e;">
-<div style="color:white; font-weight:700; font-size:1.1rem;">{exp['role']}{company_info}{duration_info}</div>
-{desc_html}
-</div>""", unsafe_allow_html=True)
-                elif isinstance(exp, str) and exp != 'Not Found':
-                    st.markdown(f'<div class="glass-card" style="padding:15px; margin-bottom:10px; border-left:4px solid #f43f5e; color:#94a3b8;">{exp}</div>', unsafe_allow_html=True)
-
-            st.markdown("### 🚀 Key Projects")
-            for proj in info.get('projects', []):
-                if isinstance(proj, dict) and proj.get('project_name') != 'Not Found':
-                    desc_html = ""
-                    if proj.get('description'):
-                        bullets = "".join([f"• {d}<br>" for d in proj['description']])
-                        desc_html = f'<div style="color:#94a3b8; font-size:0.9rem; margin-top:5px;">{bullets}</div>'
-                    
-                    tech_html = ""
-                    if proj.get('technologies'):
-                        tech_pills = "".join([f'<span class="skill-pill" style="font-size:0.7rem; padding:3px 8px;">{t}</span>' for t in proj['technologies']])
-                        tech_html = f'<div style="margin-top:8px;">{tech_pills}</div>'
-
-                    st.markdown(f"""
-<div class="glass-card" style="padding:15px; margin-bottom:10px; border-left:4px solid #a855f7;">
-<div style="color:white; font-weight:700; font-size:1.1rem;">{proj['project_name']}</div>
-{desc_html}
-{tech_html}
-</div>""", unsafe_allow_html=True)
 
         with col_right:
             st.markdown("### 📊 Skill Distribution")
@@ -422,6 +373,80 @@ with tab2:
                 height=350
             )
             st.plotly_chart(fig, use_container_width=True)
+
+        st.divider()
+
+        # Section 2: Education
+        st.markdown("### 🎓 Academic History")
+        for edu in info.get('education', []):
+            if isinstance(edu, dict) and edu.get('degree_info') != 'Not Found':
+                st.markdown(f"""
+<div class="glass-card" style="padding:15px; margin-bottom:10px; border-left:4px solid #43e97b;">
+<div style="color:white; font-weight:700; font-size:1.1rem;">{edu['degree_info']}</div>
+</div>""", unsafe_allow_html=True)
+            elif isinstance(edu, str) and edu != 'Not Found':
+                st.markdown(f'<div class="glass-card" style="padding:15px; margin-bottom:10px; border-left:4px solid #43e97b; color:#94a3b8;">{edu}</div>', unsafe_allow_html=True)
+
+        st.divider()
+
+        # Section 3: Experience
+        st.markdown("### 💼 Experience & Internships")
+        for exp in info.get('experience', []):
+            if isinstance(exp, dict) and exp.get('role') != 'Not Found':
+                desc_html = ""
+                if exp.get('description'):
+                    bullets = "".join([f"• {d}<br>" for d in exp['description']])
+                    desc_html = f'<div style="color:#94a3b8; font-size:0.9rem; margin-top:5px;">{bullets}</div>'
+                
+                company_info = f" | {exp['company']}" if exp.get('company') else ""
+                duration_info = f" ({exp['duration']})" if exp.get('duration') else ""
+
+                st.markdown(f"""
+<div class="glass-card" style="padding:15px; margin-bottom:10px; border-left:4px solid #f43f5e;">
+<div style="color:white; font-weight:700; font-size:1.1rem;">{exp['role']}{company_info}{duration_info}</div>
+{desc_html}
+</div>""", unsafe_allow_html=True)
+            elif isinstance(exp, str) and exp != 'Not Found':
+                st.markdown(f'<div class="glass-card" style="padding:15px; margin-bottom:10px; border-left:4px solid #f43f5e; color:#94a3b8;">{exp}</div>', unsafe_allow_html=True)
+
+        st.divider()
+
+        # Section 4: Key Projects (Together)
+        st.markdown("### 🚀 Key Projects")
+        projects = info.get('projects', [])
+        
+        if not projects or all(isinstance(p, dict) and p.get('project_name') == 'Not Found' for p in projects):
+            st.info("No projects found in resume.")
+        else:
+            # Get valid projects
+            project_list = [p for p in projects if isinstance(p, dict) and p.get('project_name') != 'Not Found']
+            
+            if project_list:
+                # Display projects one below the other
+                for proj in project_list:
+                    desc_html = ""
+                    if proj.get('description'):
+                        bullets = "".join([f"• {d}<br>" for d in proj['description']])
+                        desc_html = f'<div style="color:#94a3b8; font-size:0.9rem; margin-top:8px;">{bullets}</div>'
+                    
+                    tech_html = ""
+                    if proj.get('technologies'):
+                        tech_pills = "".join([f'<span class="skill-pill" style="font-size:0.7rem; padding:3px 8px;">{t}</span>' for t in proj['technologies']])
+                        tech_html = f'<div style="margin-top:10px;">{tech_pills}</div>'
+
+                    st.markdown(f"""
+<div class="glass-card" style="padding:20px; margin-bottom:15px; border-left:4px solid #a855f7;">
+<div style="color:white; font-weight:700; font-size:1.1rem;">{proj['project_name']}</div>
+{desc_html}
+{tech_html}
+</div>""", unsafe_allow_html=True)
+            
+            # Display string-based projects
+            string_projects = [p for p in projects if isinstance(p, str) and p != 'Not Found']
+            if string_projects:
+                st.markdown("**Other Projects:**")
+                for proj in string_projects:
+                    st.markdown(f'<div class="glass-card" style="padding:15px; margin-bottom:10px; border-left:4px solid #a855f7; color:#94a3b8;">{proj}</div>', unsafe_allow_html=True)
 
 # ========== TAB 3: CAREER ALIGNMENT ==========
 with tab3:
@@ -464,27 +489,90 @@ with tab3:
                 for idx, row in recs.iterrows():
                     score = int(row['similarity_score'] * 100)
                     
-                    # Modern Job Card with "Match Ring"
+                    # Extract job links properly
+                    view_link = row.get("job_url") or row.get("link") or "https://indeed.com"
+                    apply_link = row.get("apply_url") or row.get("job_url") or row.get("link") or "https://indeed.com"
+                    company_link = row.get("company_url") or row.get("job_url") or row.get("link") or "https://indeed.com"
+                    
+                    # Clean and format job description
+                    description = str(row.get("job_description", "")).strip()
+                    
+                    # Remove repeated spaces/newlines
+                    description = re.sub(r'\s+', ' ', description)
+                    
+                    # Split into readable sections
+                    description = description.replace("Responsibilities", "\n\n### Responsibilities\n")
+                    description = description.replace("Requirements", "\n\n### Requirements\n")
+                    description = description.replace("What will you be doing?", "\n\n### Key Responsibilities\n")
+                    description = description.replace("What about you?", "\n\n### Qualifications\n")
+                    description = description.replace("Benefits", "\n\n### Benefits\n")
+                    description = description.replace("Mandatory belongings", "\n\n### Mandatory Requirements\n")
+                    description = description.replace("Skills Requirements", "\n\n### Skills Requirements\n")
+                    
+                    # Extract and format skills
+                    required_skills = row.get('required_skills', 'Not specified')
+                    if isinstance(required_skills, str) and required_skills.strip():
+                        skills_list = [s.strip() for s in required_skills.split(',')]
+                        skills_html = "".join([f'<span class="skill-pill" style="font-size:0.75rem; padding:4px 10px;">{skill}</span>' for skill in skills_list if skill])
+                    else:
+                        skills_html = '<span style="color:#94a3b8; font-style:italic;">No specific skills listed</span>'
+                    
+                    # ─────────────────────────────────────────────────────────────
+                    # CARD HEADER
+                    # ─────────────────────────────────────────────────────────────
                     st.markdown(f"""
-                    <div class="glass-card" style="display:flex; justify-content:space-between; align-items:center; padding:30px;">
-                        <div style="flex:1;">
-                            <h3 style="margin:0; color:white; font-size:1.4rem;">{row['job_title']}</h3>
-                            <p style="color:var(--primary); font-weight:700; margin:5px 0;">🏢 {row['company']}</p>
-                            <p style="color:#64748b; font-size:0.9rem; margin-top:10px;">
-                                {row['job_description'][:200]}...
-                            </p>
-                        </div>
-                        <div style="text-align:center; margin-left:40px;">
-                            <div class="match-ring" style="--percentage:{score}%" data-score="{score}%"></div>
-                            <p style="font-size:0.75rem; color:#94a3b8; margin-top:8px; font-weight:700;">MATCH SCORE</p>
+                    <div class="glass-card" style="padding:0; overflow:hidden; margin-bottom:10px;">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; padding:25px 30px; background:linear-gradient(135deg, rgba(99,102,241,0.08), rgba(168,85,247,0.08)); border-bottom:1px solid rgba(255,255,255,0.05);">
+                            <div style="flex:1; padding-right:30px;">
+                                <h3 style="margin:0 0 8px 0; color:white; font-size:1.3rem; font-weight:800;">
+                                    {row['job_title']}
+                                </h3>
+                                <p style="color:#818cf8; font-weight:700; margin:0; font-size:0.95rem;">
+                                    🏢 {row['company']}
+                                </p>
+                            </div>
+                            <div style="text-align:center; flex-shrink:0;">
+                                <div class="match-ring" style="--percentage:{score}%" data-score="{score}%"></div>
+                                <p style="font-size:0.65rem; color:#94a3b8; margin-top:8px; font-weight:700;">
+                                    MATCH
+                                </p>
+                            </div>
                         </div>
                     </div>
                     """, unsafe_allow_html=True)
                     
-                    with st.expander("Explore Full Description & Apply"):
-                        st.write(row['job_description'])
-                        st.markdown(f"**Required Skills:** {row.get('required_skills', 'N/A')}")
-                        st.link_button("View Application Portal", row.get('link', 'https://indeed.com'), use_container_width=True)
+                    # ─────────────────────────────────────────────────────────────
+                    # DESCRIPTION (Expandable with Preview)
+                    # ─────────────────────────────────────────────────────────────
+                    preview = description[:500] + "..." if len(description) > 500 else description
+                    
+                    with st.expander("📝 Job Description"):
+                        st.markdown(preview)
+                        
+                        if len(description) > 500:
+                            st.markdown("---")
+                            st.markdown(description)
+                    
+                    # ─────────────────────────────────────────────────────────────
+                    # REQUIRED SKILLS
+                    # ─────────────────────────────────────────────────────────────
+                    st.markdown(f"""
+                    <div class="glass-card" style="padding:18px 30px; background:rgba(99,102,241,0.04); margin-top:-10px;">
+                        <h4 style="color:#a5b4fc; font-size:0.85rem; font-weight:700; margin:0 0 12px 0; letter-spacing:0.5px; text-transform:uppercase;">
+                            🛠 Required Skills
+                        </h4>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            {skills_html}
+                        </div>
+                    </div>
+                    """, unsafe_allow_html=True)
+                    
+                    # ─────────────────────────────────────────────────────────────
+                    # ACTION BUTTON
+                    # ─────────────────────────────────────────────────────────────
+                    st.link_button("✉️ Apply Now", apply_link, use_container_width=True)
+                    
+                    st.markdown("")  # Spacing between cards
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 8. FOOTER
