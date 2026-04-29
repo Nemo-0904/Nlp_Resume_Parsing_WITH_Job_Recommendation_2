@@ -16,6 +16,12 @@ matlab
 bash
 shell scripting
 perl
+groovy
+clojure
+elixir
+haskell
+lua
+julia
 
 html
 css
@@ -27,129 +33,583 @@ vue
 next.js
 nuxt.js
 svelte
+solid
+astro
+remix
+gatsby
 bootstrap
 tailwind css
+materialize
+semantic ui
+foundation
+bulma
 jquery
 webpack
 vite
+parcel
+esbuild
+rollup
+gulp
+grunt
 
 node.js
+nodejs
 express.js
+express
 django
 flask
 fastapi
 spring boot
+spring
 asp.net
+asp.net core
 laravel
 ruby on rails
-graphql
-rest api
-soap
+rails
+nestjs
+nest
+fastify
+hapi
+koa
+bottle
+pyramid
+tornado
+aiohttp
 
 mysql
 postgresql
+postgres
 mongodb
 redis
 elasticsearch
 sqlite
 oracle
 microsoft sql server
+mssql
 cassandra
 dynamodb
 firebase
 supabase
+mariadb
+couchdb
+neo4j
+influxdb
+timescaledb
+cockroachdb
 
 aws
+amazon web services
 azure
 gcp
+google cloud platform
+digital ocean
+linode
+heroku
+vercel
+netlify
+railway
+render
 docker
 kubernetes
+k8s
 terraform
 ansible
-jenkins
-github actions
-gitlab ci
-circleci
-nginx
-apache
+cloudformation
+vagrant
+helm
+docker compose
+podman
+openstack
 
 git
 github
 gitlab
 bitbucket
+gitea
+gitops
+version control
+svn
+mercurial
+perforce
 jira
 confluence
 trello
+asana
+monday.com
+notion
+linear
+slack
+github projects
+github issues
+github discussions
 linux
+ubuntu
+debian
+centos
+fedora
+arch
+macos
+windows
+macos development
 
 machine learning
 deep learning
+ml
+ai
 artificial intelligence
 neural networks
+deep neural networks
+cnn
+rnn
+lstm
+transformers
+bert
+gpt
+attention mechanism
 natural language processing
+nlp
 computer vision
+cv
+image recognition
+object detection
 tensorflow
+tf
 keras
 pytorch
+torch
 scikit-learn
+sklearn
+xgboost
+lightgbm
+catboost
+gradient boosting
+random forest
+decision trees
+support vector machines
+svm
 numpy
 pandas
+scipy
 matplotlib
 seaborn
+plotly
+bokeh
+altair
 huggingface
+transformers
 langchain
 openai api
+openai
+gpt-4
+gpt-3.5
+chatgpt
+claude
+anthropic
 llm
+large language model
 generative ai
+gan
+reinforcement learning
+supervised learning
+unsupervised learning
+semi-supervised learning
+transfer learning
+fine-tuning
+prompt engineering
+retrieval augmented generation
+rag
 
 data analysis
 data science
+data scientist
 data engineering
+data engineer
 power bi
+powerbi
 tableau
 excel
+apache spark
 spark
 hadoop
+mapreduce
+hive
+presto
+dbt
 airflow
+apache airflow
 kafka
+apache kafka
+kinesis
 data warehousing
+data warehouse
+snowflake
+bigquery
+redshift
+data lakes
 etl
+elt
+data pipeline
+data integration
 
 agile
 scrum
 kanban
+xp
+extreme programming
+lean
 devops
 ci/cd
+cicd
+continuous integration
+continuous deployment
+continuous delivery
 microservices
+monolith
+serverless
+lambdas
 system design
+scalability
+high availability
+load balancing
+caching
+database design
+api design
 object oriented programming
+oop
+functional programming
 design patterns
+solid principles
+dry
+kiss
+yagni
 test driven development
+tdd
+behavior driven development
+bdd
 code review
+pair programming
+refactoring
+debugging
 
 android
+android development
 ios
+ios development
+mobile development
 flutter
+flutter development
 react native
+react-native
 kotlin
 swift
+native development
+xamarin
+cordova
+phonegap
+react native web
 
 cybersecurity
 penetration testing
+pen testing
 owasp
+owasp top 10
 network security
+application security
+appsec
+cloud security
+infrastructure security
+encryption
 cryptography
+authentication
+authorization
+oauth
+oauth2
+jwt
+multi factor authentication
+mfa
+two factor authentication
+2fa
+ssl
+tls
+https
+https
+secure socket layer
+transport layer security
+firewalls
+intrusion detection
+ids
+intrusion prevention
+ips
+vulnerability assessment
+security scanning
 ethical hacking
+bug bounty
+zero trust
+defense in depth
 
 figma
+figma design
 adobe xd
+adobe
+sketch
+invision
+framer
+prototyping
+wireframing
+mockup
 ui design
+user interface
 ux design
+user experience
+interaction design
+information architecture
+ia
+accessibility
+wcag
+a11y
+design system
+component library
+responsive design
+mobile first
+progressive web apps
+pwa
 
 communication
 leadership
 problem solving
+critical thinking
 teamwork
+collaboration
 project management
 time management
-critical thinking
+documentation
+presentations
+public speaking
+training
+mentoring
+coaching
+conflict resolution
+negotiation
+emotional intelligence
+adaptability
+creativity
+innovation
+work ethic
+reliability
+accountability
+attention to detail
+organizational skills
+resource management
+stakeholder management
+
+sql
+query optimization
+indexing
+normalization
+denormalization
+acid
+transactions
+joins
+subqueries
+window functions
+cte
+common table expressions
+stored procedures
+triggers
+constraints
+views
+partitioning
+sharding
+replication
+backup
+recovery
+monitoring
+performance tuning
+query analysis
+
+rest
+restful
+graphql
+grpc
+soap
+websockets
+webhooks
+http
+https
+tcp
+udp
+ssl/tls
+vpn
+proxy
+load balancer
+api gateway
+message queue
+publish subscribe
+pub/sub
+event driven
+event sourcing
+cqrs
+command query responsibility segregation
+
+html
+css
+javascript
+es6
+es2015
+es2016
+es2017
+es2018
+es2019
+es2020
+ecmascript
+dom
+virtual dom
+shadow dom
+web components
+canvas
+svg
+webgl
+webgpu
+fetch api
+axios
+jquery ajax
+promise
+async await
+callbacks
+higher order functions
+closures
+prototypes
+inheritance
+composition
+mixins
+decorators
+typescript
+interfaces
+generics
+enums
+type annotations
+
+monitoring
+observability
+logging
+log aggregation
+elk stack
+elastic kibana logstash
+grafana
+prometheus
+datadog
+new relic
+splunk
+alerting
+metrics
+distributed tracing
+apm
+application performance monitoring
+uptime monitoring
+synthetic monitoring
+error tracking
+sentry
+rollbar
+bugsnag
+
+testing
+unit testing
+integration testing
+end to end testing
+e2e
+smoke testing
+regression testing
+performance testing
+load testing
+stress testing
+chaos engineering
+mutation testing
+coverage
+pytest
+unittest
+mocha
+jest
+jasmine
+chai
+vitest
+cypress
+selenium
+playwright
+puppeteer
+robot framework
+postman
+insomnia
+rest client
+
+version control
+git workflows
+gitflow
+trunk based development
+feature branches
+pull requests
+merge requests
+code review
+commit messages
+rebasing
+cherry picking
+stashing
+tagging
+branching strategies
+
+package management
+npm
+yarn
+pnpm
+pip
+pipenv
+poetry
+maven
+gradle
+nuget
+cargo
+go modules
+bundler
+gem
+
+build tools
+make
+cmake
+bazel
+ant
+sbt
+leiningen
+mix
+rebar
+
+documentation
+readme
+api documentation
+swagger
+openapi
+postman docs
+confluence
+markdown
+latex
+javadoc
+rustdoc
+pydoc
+
+soft skills
+adaptability
+collaboration
+customer service
+dependability
+enthusiasm
+integrity
+interpersonal skills
+listening
+negotiation
+patience
+persuasion
+resilience
+self awareness
+self motivation
+social responsibility
+tolerance for ambiguity
+transparency
+
