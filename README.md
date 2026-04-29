@@ -155,4 +155,4 @@ A: Lower the similarity threshold in app sidebar, or add more keywords to resume
 
 ---
 
-**Built with ❤️ by 4 students learning full-stack development**
+**Built with ❤️**
