@@ -1,0 +1,155 @@
+python
+java
+javascript
+typescript
+c++
+c#
+golang
+rust
+kotlin
+scala
+ruby
+php
+swift
+r programming
+matlab
+bash
+shell scripting
+perl
+
+html
+css
+html5
+css3
+react
+angular
+vue
+next.js
+nuxt.js
+svelte
+bootstrap
+tailwind css
+jquery
+webpack
+vite
+
+node.js
+express.js
+django
+flask
+fastapi
+spring boot
+asp.net
+laravel
+ruby on rails
+graphql
+rest api
+soap
+
+mysql
+postgresql
+mongodb
+redis
+elasticsearch
+sqlite
+oracle
+microsoft sql server
+cassandra
+dynamodb
+firebase
+supabase
+
+aws
+azure
+gcp
+docker
+kubernetes
+terraform
+ansible
+jenkins
+github actions
+gitlab ci
+circleci
+nginx
+apache
+
+git
+github
+gitlab
+bitbucket
+jira
+confluence
+trello
+linux
+
+machine learning
+deep learning
+artificial intelligence
+neural networks
+natural language processing
+computer vision
+tensorflow
+keras
+pytorch
+scikit-learn
+numpy
+pandas
+matplotlib
+seaborn
+huggingface
+langchain
+openai api
+llm
+generative ai
+
+data analysis
+data science
+data engineering
+power bi
+tableau
+excel
+spark
+hadoop
+airflow
+kafka
+data warehousing
+etl
+
+agile
+scrum
+kanban
+devops
+ci/cd
+microservices
+system design
+object oriented programming
+design patterns
+test driven development
+code review
+
+android
+ios
+flutter
+react native
+kotlin
+swift
+
+cybersecurity
+penetration testing
+owasp
+network security
+cryptography
+ethical hacking
+
+figma
+adobe xd
+ui design
+ux design
+
+communication
+leadership
+problem solving
+teamwork
+project management
+time management
+critical thinking
