@@ -2,8 +2,6 @@
 
 A beginner-friendly **full-stack ML project** for parsing resumes and recommending jobs using Python, scikit-learn, and Streamlit.
 
-**Status:** ✅ Complete and Tested | Ready to Deploy | All 4 Teams' Code Working
-
 ---
 
 ## 🎯 What This Project Does
